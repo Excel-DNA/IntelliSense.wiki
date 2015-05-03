@@ -1,6 +1,6 @@
 The IntelliSense service loaded into an Excel process is a shared service that needs to be coordinated between independent add-ins. This page describes the how the IntelliSense library is designed to support correct operation even when multiple independent add-ins can provide IntelliSense services, and might be loaded and unloaded during a the Excel process lifetime.
 
-# IntelliSense Providers
+## IntelliSense Providers
 An add-in that provides registration information for UDF functions to the IntelliSense mechanism is an "IntelliSense Provider". All Excel-DNA add-ins since v 0.32 are IntelliSense Providers through the GetFunctionRegistrationInfo() feature. In future we might make some mechanisms for other IntelliSense Providers, for example:
 * a mechanism for regular VBA add-ins
 * xml or other mark-up files that describe the extra function info, so that any add-in (non Excel-DNA) can use the IntelliSense feature.
@@ -9,7 +9,7 @@ We'll need to decide how IntelliSense Providers can provide enhanced information
 
 The mechanism that IntelliSense providers use to 'publish' the information should allow the information to be queried at any time (the information should be pulled from the IntelliSense Provider, rather than pushed into the IntelliSense Server).
 
-# IntelliSense Servers
+## IntelliSense Servers
 An add-in that is able to perform the IntelliSense display is an "IntelliSense Server".
 An add-in becomes an IntelliSense Server by referencing ExcelDna.IntelliSense.dll, and calling ExcelDna.IntelliSense.IntelliSenseServer.Register() from the add-in's IExcelAddIn.AutoOpen. The ExcelDna.IntelliSense.dll may be packed with <Reference Path="ExcelDna.IntelliSense.dll" Pack=true /> as usual.
 
@@ -19,7 +19,7 @@ Likewise there is a deactivation process, so that if an add-in that is the Activ
 
 So suppose an IntelliSense Server add-in loads and becomes the Active one, then later an add-in with a newer version IntelliSense server is loaded. This add-in must now tell the Active IntelliSense Server to deactivate, and itself then become the Active Server.
 
-## Goals and scenarios
+### Goals and scenarios
 * We should be able to cleanly unload an IntelliSense Server add-in, whether it is the Active one or not. This means that a call to ExcelIntegration.UnregisterXLL(...) should succeed in unloading the .xll and assemblies completely (as long as COM features are not present - I think those might cause some problems unrelated to the IntelliSense).
 * Every IntelliSense Server that is loaded should register itself (if it is not a Disabled version - see below), and should unregister itself when unloaded. Registration details are described below.
 * If an IntelliSense Server is the first one loaded into the process, it should be become Active.
@@ -30,14 +30,22 @@ So suppose an IntelliSense Server add-in loads and becomes the Active one, then 
 
 * One problematic scenario is when a sequence of IntelliSense Server add-ins are loaded, where they have increasing versions. Each server will become Active, and then be deactivated by the next one that loads. To deal with this scenario, we need to ensure that activation is light-weight and fast, and that the significant work of installing the UI Automation handlers and gathering the IntelliSense Provider information is delayed a bit. Activation might have to be a two-phase process, where a server is first activated (becomes the Active server) and then does internal processing after a dealy, and from a separate Thread (calling back via ExcelAsyncUtil.QueueAsMacro to get the registration info if need be). A quantifiable goal might be that enabling the IntelliSense loading for a sequence of 10 IntelliSense Servers should not add more than a second to the load time (in a 'normal' environment).
 
-## Registration
+### Registration
+Registration is the discovery mechanism for the independent add-ins to coordinate the loading. This needs to be some process-wide structure, with a well-known or discoverable location. 
+* We use an environment variable for this purpose. (Some alternatives to consider: An Excel Name via xlfSetName would be nice, but there might be lnegth restriction..., COM Monikers, COM RegisterClassXXX, File or Registry.)
+* So we might have: `EXCELDNA_INTELLISENSE_SERVERS=MyFirstAddIn,1.2.3;AnotherAddIn,1.1.3`
+where the parts are ;-delimited, and each part is an AppDomain name and an IntelliSense Server version.
+* We assume the registration check will run on the main Excel thread, so there is no synchronization required when updating the variable. 
 
-## Activation
+### Activation / Deactivation
+* We keep track of the Active server in a variable:
+`EXCELDNA_INTELLISENSE_ACTIVE_SERVER=MyFirstAddIn,1.2.3`
+* Calls between servers are via reflection to some standard types, activated based on the registered AppDomain name.
+* Note that the ExcelDna.IntelliSense.dll assembly might be loaded from file or bytes (if packed).
+* IntelliSense Provider details are not handed over during Activation / Deactivation - the server must discover and load all the provider information after activation (not during the activation call).
+* TODO: More to decide what the interface and call sequence will be.
 
-## Deactivation
-
-
-# Disable switch
+## Disable switch
 We need to have a master-switch (a registry entry or something) that completely disables IntelliSense. It must be easy (or at least possible) to use add-ins that are IntelliSense Servers without having the IntelliSense part operating. Otherwise, an add-in that is an IntelliSense Server is useless if the IntelliSense doesn't work well on a particular environment.
 
 I suggest the following:
