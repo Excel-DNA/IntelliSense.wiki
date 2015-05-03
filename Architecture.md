@@ -43,7 +43,10 @@ where the parts are ;-delimited, and each part is an AppDomain name and an Intel
 * Calls between servers are via reflection to some standard types, activated based on the registered AppDomain name.
 * Note that the ExcelDna.IntelliSense.dll assembly might be loaded from file or bytes (if packed).
 * IntelliSense Provider details are not handed over during Activation / Deactivation - the server must discover and load all the provider information after activation (not during the activation call).
-* TODO: More to decide what the interface and call sequence will be.
+* We need the following:
+  * `IntelliSenseServer.Register()` - Called directly (not via reflection) from AutoOpen.
+  * `IntelliSenseServer.Activate()` - Called internally from the Register() call, or via reflection from another server.
+  * `IntelliSenseServer.Deactivate()` - Called internally from the AppDomain_DomainUnload event handler, and via reflection from another server when that server figures out that it must become the active server.
 
 ## Disable switch
 We need to have a master-switch (a registry entry or something) that completely disables IntelliSense. It must be easy (or at least possible) to use add-ins that are IntelliSense Servers without having the IntelliSense part operating. Otherwise, an add-in that is an IntelliSense Server is useless if the IntelliSense doesn't work well on a particular environment.
