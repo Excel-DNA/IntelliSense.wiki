@@ -32,21 +32,22 @@ So suppose an IntelliSense Server add-in loads and becomes the Active one, then 
 
 ### Registration
 Registration is the discovery mechanism for the independent add-ins to coordinate the loading. This needs to be some process-wide structure, with a well-known or discoverable location. 
-* We use an environment variable for this purpose. (Some alternatives to consider: An Excel Name via xlfSetName would be nice, but there might be lnegth restriction..., COM Monikers, COM RegisterClassXXX, File or Registry.)
-* So we might have: `EXCELDNA_INTELLISENSE_SERVERS=MyFirstAddIn,1.2.3;AnotherAddIn,1.1.3`
-where the parts are ;-delimited, and each part is an AppDomain name and an IntelliSense Server version.
+* We use an environment variable for this purpose. (Some alternatives to consider: An Excel Name via xlfSetName would be nice, but there might be length restriction..., COM Monikers, COM RegisterClassXXX, File or Registry.)
+* So we might have: `EXCELDNA_INTELLISENSE_SERVERS=C:\...\MyFirstAddIn.xll,3b4c7d9xxxxxxxx,1.2.3;AnotherAddIn.xll,xxxxxxxx,1.1.3`
+where the parts are ;-delimited, and each part is an .xll path, a unique per-.xll Guid and an IntelliSense Server version.
 * We assume the registration check will run on the main Excel thread, so there is no synchronization required when updating the variable. 
 
 ### Activation / Deactivation
 * We keep track of the Active server in a variable:
-`EXCELDNA_INTELLISENSE_ACTIVE_SERVER=MyFirstAddIn,1.2.3`
-* Calls between servers are via reflection to some standard types, activated based on the registered AppDomain name.
-* Note that the ExcelDna.IntelliSense.dll assembly might be loaded from file or bytes (if packed).
+`EXCELDNA_INTELLISENSE_ACTIVE_SERVER=C:\...\MyFirstAddIn.xll,2b4c76dxxxxxxx,1.2.3`
+* Each IntelliSense server has a unique ServerId (per session, not necessarily the same as the stable .xll Guid used elsewhere).
+* Each IntelliSense server register with Excel an ExcelCommmand called IntelliSenseControl_xxxxxxxx, with object->object signature.
+* Calls between servers are via Excel the IntelliSenseControl macro.
 * IntelliSense Provider details are not handed over during Activation / Deactivation - the server must discover and load all the provider information after activation (not during the activation call).
 * We need the following:
   * `IntelliSenseServer.Register()` - Called directly (not via reflection) from AutoOpen.
-  * `IntelliSenseServer.Activate()` - Called internally from the Register() call, or via reflection from another server.
-  * `IntelliSenseServer.Deactivate()` - Called internally from the AppDomain_DomainUnload event handler, and via reflection from another server when that server figures out that it must become the active server.
+  * `IntelliSenseServer.Activate()` - Called internally from the Register() call, or via the IntelliSenseControl macro from another server.
+  * `IntelliSenseServer.Deactivate()` - Called internally from the AppDomain_DomainUnload event handler, or via the IntelliSenseControl macro from another server when that server figures out that it must become the active server itself.
 
 ## Disable switch
 We need to have a master-switch (a registry entry or something) that completely disables IntelliSense. It must be easy (or at least possible) to use add-ins that are IntelliSense Servers without having the IntelliSense part operating. Otherwise, an add-in that is an IntelliSense Server is useless if the IntelliSense doesn't work well on a particular environment.
