@@ -51,10 +51,9 @@ where the parts are ;-delimited, and each part is an .xll path, a unique per-.xl
 
 ## Disable switch
 We need to have a master-switch (a registry entry or something) that completely disables IntelliSense. It must be easy (or at least possible) to use add-ins that are IntelliSense Servers without having the IntelliSense part operating. Otherwise, an add-in that is an IntelliSense Server is useless if the IntelliSense doesn't work well on a particular environment.
-
 I suggest the following:
-* Versions numbers are dotted integer tuples, e.g. "1.2.3".
-* A valid "IntelliSense Disable String" is a (possibly empty) comma-separated list of entries that are either versions possibly including the wildcard * in the string or version numbers. Example of valid string are "", "1.2", "1.2,3.*", "*,*,1.2*".
+* Versions numbers are dotted integer strings, e.g. "1.2.3". An invalid version number string is treated as "0".
+* A valid "IntelliSense Disable String" is a (possibly empty) comma-separated list of entries that are either version numbers or version numbers with a ".*" wildcard appended. Example of valid disable strings are "", "1.2", "1.2,3.*", "*,*,1.2.*". And invalid disable string matches no versions.
 * When activated (loading?), an IntelliSense Server will read determine the current IntelliSense Disable String by reading machine and user keys, and an environment variable, and joining those together. We check:
     * HKLM\Software\ExcelDna\IntelliSense\DisabledVersions,
     * HKCU\Software\ExcelDna\IntelliSense\DisabledVersions, and
