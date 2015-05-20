@@ -60,3 +60,7 @@ I suggest the following:
     * An environment variable called EXCELDNA_INTELLISENSE_DISABLEDVERSIONS.
 * When an IntelliSense Server is registered, it compares its own version to the versions in the Disable String, and if it matches any (respecting wildcards) then it will not load.
 * CONSIDER: Do we need a way to disable the IntelliSense Server in a particular add-in? (This might be handy if a rogue add-in changes the IntelliSense in a breaking way, but does not update the version). I think not - having the wildcard disable should be good enough to at least keep the rogue add-in running and suppress the problematic IntelliSense. An evil add-in might skip all the checks, but is then not under our cooperating umbrella anymore.
+
+## Testing TODO
+-  [ ] Test various disable settings
+-  [ ] Test Server registration and activation
