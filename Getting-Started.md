@@ -3,8 +3,8 @@
 The Excel-DNA IntelliSense extension provides in-sheet IntelliSense for user-defined functions created in Excel-DNA add-ins, VBA Workbooks and .xla add-ins, and other native code .xll add-ins.
 
 To display IntelliSense descriptions for your functions, you need to consider two aspects:
-1. The function description source, and
-2. the IntelliSense display server.
+  1. The function description source, and
+  2. the IntelliSense display server.
 
 The following **function description sources** are supported:
   1. Method attributes in Excel-DNA add-ins (v0.32 and later). The `[ExcelFunction]` / `[ExcelArgument]` pair as well as  `[Description]` attributes are supported.
