@@ -7,7 +7,7 @@ To display IntelliSense descriptions for your functions, you need to consider tw
 2. the IntelliSense display server.
 
 The following **function description sources** are supported:
-  1. Method attributes in Excel-DNA add-ins (v0.32 and later). Both `[ExcelFunction]` / `[ExcelArgument]` and `[Description]` attributes are supported.
+  1. Method attributes in Excel-DNA add-ins (v0.32 and later). The `[ExcelFunction]` / `[ExcelArgument]` pair as well as  `[Description]` attributes are supported.
   2. A special Worksheet (possibly hidden) added to an open Excel Workbook or .xla / .xlam add-in.
   3. A Custom XML part in an open Workbook.
   4. An external .xml file, matching the name of an open Workbook, .xla / .xlam or .xll add-in.
