@@ -98,7 +98,7 @@ The IntelliSense display server keeps track of available function descriptions, 
 
 There are two options for loading a Display Server - either load the standalone ExcelDna.IntelliSense.xll add-in, or incorporate the Display Server as a library into your Excel-DNA add-in.
 
-### ExcelDna.IntelliSense.xll add-in
+### Standalone display server: ExcelDna.IntelliSense.xll add-in
 
 From the [Releases](https://github.com/Excel-DNA/IntelliSense/releases) page a pre-compiled ExcelDna.IntelliSense.xll add-in can be downloaded. (For the 64-bit version of Excel, use ExcelDna.IntelliSense64.xll.)
 
@@ -106,7 +106,7 @@ This add-in serves is a display server for all the description providers above. 
 
 Using the ExcelDna.IntelliSense.xll add-in is the preferred way of distributing an IntelliSense display server.
 
-### ExcelDna.IntelliSense.dll library
+### Integrated display server: ExcelDna.IntelliSense.dll library
 
 (This option is not yet supported.)
 
