@@ -20,7 +20,7 @@ If multiple display servers are loaded (e.g. if different Excel-DNA based add-in
 
 ## Function description sources
 
-Every add-in or Workbook can provide function descriptions. The IntelliSense extension supports a variety of sources for the function descriptions, and will aggregate descriptions from various sources for all the loaded add-ins and Workbooks.
+Every add-in or Workbook can provide function descriptions. The IntelliSense extension supports a variety of sources for the function descriptions, and will aggregate the descriptions from various sources for all the loaded add-ins and Workbooks.
 
 ### Attributes in Excel-DNA based add-ins
 
