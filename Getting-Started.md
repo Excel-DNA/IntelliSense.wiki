@@ -108,6 +108,37 @@ Using the ExcelDna.IntelliSense.xll add-in is the preferred way of distributing 
 
 ### Integrated display server: ExcelDna.IntelliSense.dll library
 
-(This option is not yet supported.)
+The second approach to installing an IntelliSense display server is to add the IntelliSense server library to your Excel-DNA add-in. This simplifies distribution a bit (keeping the add-in a self-contained .xll that now provides UDFs with IntelliSense.) Note, that there is no guarantee that the IntelliSense display server from a particular add-in will be the *active* display server. (Another add-in might also incorporate the IntelliSense library, and only one display server can be active - always the one with the latest version.)
 
-A future version of the IntelliSense extension will allow a library to be added to your Excel-DNA add-in, to serve as the IntelliSense display server. This simplifies distribution a bit (making for a self-contained .xll add-in that provides UDFs with IntelliSense.) Note, that there is no guarantee that the IntelliSense display server from a particular add-in will be the active display server. (Another add-in might also incorporate the IntelliSense library, and only one display server can be active.)
+To incorporate the ExcelDna.IntelliSense.dll into your library:
+  * Install the (currently pre-release) NuGet package ExcelDna.IntelliSense. (In the Package Manager Console: `PM> Install-Package ExcelDna.IntelliSense -Pre`.)
+  * The package adds references to three libraries:
+    * ExcelDna.IntelliSense.dll
+    * UIAComWrapper.dll
+    * Interop.UIAutomationClient
+  * Register the IntelliSenseServer in your add-in's `AutoOpen()` implementation:
+```c#
+    using ExcelDna.Integration;
+    using ExcelDna.IntelliSense;
+    public class AddIn : IExcelAddIn
+    {
+        public void AutoOpen()
+        {
+            IntelliSenseServer.Register();
+        }
+
+        public void AutoClose()
+        {
+        }
+    }
+```
+  * Add the reference entries in your .dna file, used for packing the extra libraries into the `-packed.xll`:
+```xml
+<DnaLibrary Name="IntelliTest Add-In" RuntimeVersion="v4.0">
+  <ExternalLibrary Path="IntelliTest.dll" LoadFromBytes="true" Pack="true" />
+  
+  <Reference Path="ExcelDna.IntelliSense.dll" Pack="true" />
+  <Reference Path="UIAComWrapper.dll" Pack="true" />
+  <Reference Path="Interop.UIAutomationClient.dll" Pack="true" />
+</DnaLibrary>
+```
