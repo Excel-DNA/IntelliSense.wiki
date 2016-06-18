@@ -1,6 +1,6 @@
 The Excel-DNA IntelliSense extension provides in-sheet IntelliSense for user-defined functions created in Excel-DNA add-ins, VBA Workbooks and .xla add-ins, and other native code .xll add-ins.
 
-This page provides simple instructions for getting started and testing the IntelliSense feature for Excel-DNA add-ins and VBA-based functions. Detailed usage instructions including advanced features can be found on the [Usage Instructions](Usage-Instructions) page.
+This page provides simple instructions for getting started and testing the IntelliSense feature for Excel-DNA add-ins and VBA-based functions. Detailed usage instructions including advanced features can be found on the more detailed [Usage Instructions](Usage-Instructions) page.
 
 ## For Excel-DNA add-ins (v0.32 and later)
 
