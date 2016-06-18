@@ -4,11 +4,30 @@ This page provides simple instructions for getting started and testing the Intel
 
 ## For Excel-DNA add-ins (v0.32 and later)
 
+Your C# functions might look like this one:
+```c#
+[ExcelFunction("Returns the answer")]
+public static object MyFunction( [ExcelArgument("The unimportant input")] object input )
+{
+    return 42;
+}
+```
   * Ensure that descriptions are provided in the `[ExcelFunction]` and `[ExcelArgument]` attributes for your function (they should already display in Excel's Function Arguments dialog).
   * Download and open the `ExcelDna.IntelliSense.xll` add-in from the [Releases](https://github.com/Excel-DNA/IntelliSense/releases) page.
   * Optionally install the IntelliSense add-in - press Alt+t, i in Excel to open the add-ins dialog.
 
 ## For VBA-based functions
+
+  Suppose you have VBA code like this:
+```vb
+Function MyVbaFunction(FirstArg, SndArg)
+    MyVbaFunction = FirstArg + SndArg
+End Function
+
+Function MyOtherFunc()
+    MyOtherFunc = 7
+End Function
+```
 
   * Create a new Worksheet with the name "\_IntelliSense\_". (It can be made hidden later.)
   * Fill in the worksheet as follows (the first cell must be exactly "FunctionInfo" and the other rows are the names and descriptions):
