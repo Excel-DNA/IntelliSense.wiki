@@ -84,6 +84,27 @@ IntelliSense descriptions can be defined in an xml fragment that is added to the
 </IntelliSense>
 ```
 
+Here is a small helper VBA macro that will embed an .xml file as a CustomXML part:
+```
+' Only have to run this once
+Sub EmbedIntelliSense()
+
+    Dim strFilename As String
+    strFilename = "C:\Path\To\VBAFunctions.IntelliSense.xml"
+    Dim strFileContent As String
+    Dim iFile As Integer
+    iFile = FreeFile
+    Open strFilename For Input As #iFile
+    strFileContent = Input(LOF(iFile), iFile)
+    Close #iFile
+    
+    Debug.Print strFileContent
+    
+    ThisWorkbook.CustomXMLParts.Add strFileContent
+
+End Sub
+```
+
 ### External .intellisense.xml file
 
 Any Workbook, .xlam add-in or .xll add-in (native or managed) can provide an external file with the IntelliSense function descriptions. This file should have the same base name and path as the Workbook or add-in, but have the extension `.intellisense.xml`.
