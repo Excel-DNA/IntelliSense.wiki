@@ -67,7 +67,7 @@ Any open Workbook (including loaded .xla / .xlam add-ins) can provide function d
 
 IntelliSense descriptions can be defined in an xml fragment that is added to the CustomXMLParts of a Workbook. The CustomXMLPart would have the following xml content:
 
-```
+```xml
 <IntelliSense xmlns="http://schemas.excel-dna.net/intellisense/1.0">
   <FunctionInfo>
    <Function Name="MyVBAFunction" Description="A function described in XML"
@@ -85,7 +85,7 @@ IntelliSense descriptions can be defined in an xml fragment that is added to the
 ```
 
 Here is a small helper VBA macro that will embed an .xml file as a CustomXML part:
-```
+```vb
 ' Only have to run this once
 Sub EmbedIntelliSense()
 
