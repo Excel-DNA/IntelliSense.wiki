@@ -53,14 +53,10 @@ where the parts are ;-delimited, and each part is an .xll path, a unique per-.xl
 We need to have a master-switch (a registry entry or something) that completely disables IntelliSense. It must be easy (or at least possible) to use add-ins that are IntelliSense Servers without having the IntelliSense part operating. Otherwise, an add-in that is an IntelliSense Server is useless if the IntelliSense doesn't work well on a particular environment.
 I suggest the following:
 * Versions numbers are dotted integer strings, e.g. "1.2.3". An invalid version number string is treated as "0".
-* A valid "IntelliSense Disable String" is a (possibly empty) comma-separated list of entries that are either version numbers or version numbers with a ".*" wildcard appended. Example of valid disable strings are "", "1.2", "1.2,3.*", "*,*,1.2.*". And invalid disable string matches no versions.
+* A valid "IntelliSense Disable String" is either the "*" wildcars, or a (possibly empty) comma-separated list of entries that are either a version number or a version number with a ".*" wildcard appended. Example of valid disable strings are "*", "", "1.2", "1.2,3.*", "*,*,1.2.*". An invalid disable string matches no versions.
 * When activated (loading?), an IntelliSense Server will read determine the current IntelliSense Disable String by reading machine and user keys, and an environment variable, and joining those together. We check:
     * HKLM\Software\ExcelDna\IntelliSense\DisabledVersions,
     * HKCU\Software\ExcelDna\IntelliSense\DisabledVersions, and
     * An environment variable called EXCELDNA_INTELLISENSE_DISABLEDVERSIONS.
 * When an IntelliSense Server is registered, it compares its own version to the versions in the Disable String, and if it matches any (respecting wildcards) then it will not load.
 * CONSIDER: Do we need a way to disable the IntelliSense Server in a particular add-in? (This might be handy if a rogue add-in changes the IntelliSense in a breaking way, but does not update the version). I think not - having the wildcard disable should be good enough to at least keep the rogue add-in running and suppress the problematic IntelliSense. An evil add-in might skip all the checks, but is then not under our cooperating umbrella anymore.
-
-## Testing TODO
--  [ ] Test various disable settings
--  [ ] Test Server registration and activation
