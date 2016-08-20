@@ -51,7 +51,7 @@ End Module
 ### IntelliSense descriptions Worksheet in an open Workbook
 
 Any open Workbook (including loaded .xla / .xlam add-ins) can provide function descriptions in a Worksheet (possibly hidden). The Woksheet should:
-  * be called "_IntelliSense_" (not the underscore at the beginning and end of the name)
+  * be called "\_IntelliSense\_" (note the underscore at the beginning and end of the name)
   * Have the word "FunctionInfo" in cell A1, and the number 1 in cell B1.
   * Every row (from row 2) provides the descriptions for a single function, with columns in the following order
     * Function Name
