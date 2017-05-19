@@ -133,10 +133,8 @@ The second approach to installing an IntelliSense display server is to add the I
 
 To incorporate the ExcelDna.IntelliSense.dll into your library:
   * Install the (currently pre-release) NuGet package ExcelDna.IntelliSense. (In the Package Manager Console: `PM> Install-Package ExcelDna.IntelliSense -Pre`.)
-  * The package adds references to three libraries:
+  * The package adds a reference to the following library:
     * ExcelDna.IntelliSense.dll
-    * UIAComWrapper.dll
-    * Interop.UIAutomationClient
   * Register the IntelliSenseServer in your add-in's `AutoOpen()` implementation:
 ```c#
     using ExcelDna.Integration;
@@ -159,8 +157,6 @@ To incorporate the ExcelDna.IntelliSense.dll into your library:
   <ExternalLibrary Path="IntelliTest.dll" LoadFromBytes="true" Pack="true" />
   
   <Reference Path="ExcelDna.IntelliSense.dll" Pack="true" />
-  <Reference Path="UIAComWrapper.dll" Pack="true" />
-  <Reference Path="Interop.UIAutomationClient.dll" Pack="true" />
 </DnaLibrary>
 ```
 
