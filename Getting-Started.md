@@ -34,7 +34,7 @@ End Function
 
 |   | A              | B                        | C         | D         | E        | F                  | G      | H  |
 |---| ---------------| ------------------------ |-----------|-----------|----------|--------------------|--------|----|
-|1  | FunctionInfo   |                          |           |           |          |                    |        |    |
+|1  | FunctionInfo   |    1.0                   |           |           |          |                    |        |    |
 |2  | MyVbaFunction  | Returns the best answers | http://www.google.com | FirstArg | The first Argument | SndArg | The Second Argument |
 |3  | MyOtherFunc    | Also returns a value     |           |           |          |                    |        |    |
 
