@@ -132,7 +132,7 @@ Using the ExcelDna.IntelliSense.xll add-in is the preferred way of distributing 
 The second approach to installing an IntelliSense display server is to add the IntelliSense server library to your Excel-DNA add-in. This simplifies distribution a bit (keeping the add-in a self-contained .xll that now provides UDFs with IntelliSense.) Note, that there is no guarantee that the IntelliSense display server from a particular add-in will be the *active* display server. (Another add-in might also incorporate the IntelliSense library, and only one display server can be active - always the one with the latest version.)
 
 To incorporate the ExcelDna.IntelliSense.dll into your library:
-  * Install the (currently pre-release) NuGet package ExcelDna.IntelliSense. (In the Package Manager Console: `PM> Install-Package ExcelDna.IntelliSense -Pre`.)
+  * Install the NuGet package ExcelDna.IntelliSense. (In the Package Manager Console: `PM> Install-Package ExcelDna.IntelliSense`.)
   * The package adds a reference to the following library:
     * ExcelDna.IntelliSense.dll
   * Register the IntelliSenseServer in your add-in's `AutoOpen()` implementation:
