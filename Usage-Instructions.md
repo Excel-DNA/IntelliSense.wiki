@@ -143,11 +143,14 @@ To incorporate the ExcelDna.IntelliSense.dll into your library:
     {
         public void AutoOpen()
         {
-            IntelliSenseServer.Register();
+            // Versions before v1.1.0 required only a call to Register() in the AutoOpen().
+            // The name was changed (and made obsolete) to highlight the pair of function calls now required.
+            IntelliSenseServer.Install();
         }
 
         public void AutoClose()
         {
+            IntelliSenseServer.Uninstall();
         }
     }
 ```
