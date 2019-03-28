@@ -173,5 +173,3 @@ When debugging an add-in that includes the Integrated display server, you might 
 > Additional information: Attempting managed execution inside OS Loader lock. Do not attempt to run managed code inside a DllMain or image initialization function since doing so can cause the application to hang.
 
 This warning relates to code in the IntelliSense server that monitors the Excel process for libraries loaded or unloaded. I believe the callback we run here is safe to execute under the OS Loader Lock, so this warning can be switched off in the debugger.
-
-Warning can be supressed with installing as a macro: `ExcelAsyncUtil.QueueAsMacro(delegate {`...
