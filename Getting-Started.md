@@ -29,7 +29,7 @@ Function MyOtherFunc()
 End Function
 ```
 
-  * Create a new Worksheet with the name "\_IntelliSense\_". (It can be made hidden later.)
+  * Create a new Worksheet with the name "\_IntelliSense\_". This worksheet must be the very last worksheet. (It can be made hidden later.)
   * Fill in the worksheet as follows (the first cell must be exactly "FunctionInfo" and the other rows are the names and descriptions):
 
 |   | A              | B                        | C         | D         | E        | F                  | G      | H  |
